@@ -1,0 +1,680 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Scroll suave */
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
+
+body.loading-active {
+    overflow: hidden !important;
+    height: 100vh;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #fff;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ccc;
+}
+
+/* TELA DE LOADING */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1.2s ease;
+    overflow: hidden;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-screen.fade-out {
+    animation: fadeToWhiteAndOut 1.5s ease forwards;
+}
+
+@keyframes fadeToWhiteAndOut {
+    0% {
+        background-color: #000;
+        opacity: 1;
+    }
+    40% {
+        background-color: #fff;
+        opacity: 1;
+    }
+    100% {
+        background-color: #fff;
+        opacity: 0;
+    }
+}
+
+.loading-button {
+    position: relative;
+    padding: 1.5rem 4rem;
+    background-color: #fff;
+    color: #000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    animation: breathe 3s ease-in-out infinite;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    overflow: hidden;
+}
+
+.loading-button.clicked {
+    animation: none;
+    transform: scale(20);
+    opacity: 0;
+}
+
+.loading-button.clicked span {
+    display: none;
+}
+
+.loading-button span {
+    position: relative;
+    z-index: 10;
+    color: #000;
+}
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+.glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 60%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.loading-button:hover .glow {
+    opacity: 1;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* HEADER E MENU */
+header {
+    background-color: transparent;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+header.scrolled {
+    background-color: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO GB */
+.logo-text {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.logo:hover .logo-text {
+    letter-spacing: 5px;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    position: relative;
+    text-transform: uppercase;
+}
+
+.menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background-color: #fff;
+    transition: width 0.4s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* CARROSSEL */
+#home {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel {
+    height: 100%;
+    position: relative;
+}
+
+.carousel-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.carousel-item.active {
+    opacity: 1;
+}
+
+.carousel-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.5);
+    transition: transform 0.5s ease;
+}
+
+.carousel-item:hover .carousel-bg {
+    transform: scale(1.05);
+}
+
+.carousel-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+}
+
+.carousel-text h1 {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    font-weight: 100;
+    letter-spacing: 3px;
+    animation: fadeInUp 1s ease;
+}
+
+.carousel-text p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    animation: fadeInUp 1.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carousel-controls {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 20;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.dot:hover {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.dot.active {
+    background-color: #fff;
+    transform: scale(1.3);
+}
+
+/* SEÇÕES */
+section {
+    padding: 8rem 10%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+}
+
+h2 {
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    text-align: center;
+    position: relative;
+    font-weight: 100;
+    letter-spacing: 3px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 1px;
+    background-color: #fff;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SOBRE - COM CINZA */
+#sobre {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.sobre-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 2;
+    font-weight: 300;
+}
+
+/* PRODUTOS */
+#produtos {
+    background-color: #000;
+    padding: 8rem 5%;
+    overflow: hidden;
+}
+
+.produto-box {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    margin-bottom: 6rem;
+    opacity: 0;
+    transition: all 1s ease;
+    max-width: 100%;
+}
+
+.produto-box.left {
+    transform: translateX(-100px);
+}
+
+.produto-box.left.visible {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.produto-box.right {
+    transform: translateX(100px);
+}
+
+.produto-box.right.visible {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.produto-image {
+    flex: 1;
+    overflow: hidden;
+}
+
+.produto-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+    filter: grayscale(100%);
+}
+
+.produto-box:hover .produto-image img {
+    transform: scale(1.1);
+    filter: grayscale(0%);
+}
+
+.produto-info {
+    flex: 1;
+    padding: 2rem;
+}
+
+.produto-info h3 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.produto-info p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+    font-weight: 300;
+}
+
+/* CONTATO SIMPLES */
+#contato {
+    background-color: #000;
+    text-align: center;
+}
+
+.contato-simple {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contato-simple p {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 4rem;
+    background-color: #25D366;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+}
+
+/* RODAPÉ */
+footer {
+    background-color: #000;
+    padding: 3rem 10%;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+
+footer p {
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    font-size: 0.9rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    font-weight: 300;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px);
+    color: #ccc;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1024px) {
+    section {
+        padding: 6rem 8%;
+    }
+    
+    .produto-box {
+        gap: 2rem;
+    }
+    
+    .contato-container {
+        gap: 3rem;
+    }
+    
+    .carousel-text h1 {
+        font-size: 4rem;
+    }
+    
+    .carousel-text p {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 70%;
+        flex-direction: column;
+        background-color: rgba(0, 0, 0, 0.98);
+        padding: 5rem 2rem;
+        gap: 2rem;
+        transition: right 0.4s ease;
+        z-index: 999;
+    }
+    
+    .menu.active {
+        right: 0;
+    }
+    
+    .menu-toggle {
+        display: flex;
+        z-index: 1001;
+    }
+    
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    .produto-box,
+    .produto-box.right {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .produto-image img {
+        height: 300px;
+    }
+    
+    section {
+        padding: 4rem 5%;
+        min-height: auto;
+    }
+    
+    .carousel-controls {
+        bottom: 30px;
+    }
+    
+    .carousel-text h1 {
+        font-size: 2.5rem;
+    }
+    
+    .carousel-text p {
+        font-size: 1rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .whatsapp-btn {
+        padding: 1.2rem 2.5rem;
+        font-size: 1rem;
+    }
+    
+    .contato-simple p {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 1rem 5%;
+    }
+    
+    .logo-text {
+        font-size: 1.5rem;
+    }
+    
+    .produto-image img {
+        height: 250px;
+    }
+    
+    .loading-button {
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
+    }
+    
+    .carousel-text h1 {
+        font-size: 2rem;
+    }
+    
+    .sobre-content {
+        font-size: 1rem;
+    }
+    
+    .whatsapp-btn {
+        padding: 1rem 2rem;
+        font-size: 0.9rem;
+    }
+    
+    .contato-simple p {
+        font-size: 1rem;
+    }
+}
